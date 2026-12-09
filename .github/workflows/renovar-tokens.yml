@@ -1,0 +1,25 @@
+# Los tokens de Instagram y Threads caducan a los 60 días: este flujo los renueva cada mes.
+# Necesita el secreto GH_PAT (token con permiso para escribir secretos de este repo).
+name: Renovar tokens
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch: {}
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          IG: ${{ secrets.IG_ACCESS_TOKEN }}
+          TH: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          set -e
+          if [ -n "$IG" ]; then
+            NEW=$(curl -fsS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG" | jq -r .access_token)
+            gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEW"
+          fi
+          if [ -n "$TH" ]; then
+            NEW=$(curl -fsS "https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=$TH" | jq -r .access_token)
+            gh secret set THREADS_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEW"
+          fi

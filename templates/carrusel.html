@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+  :root { --accent: {{accent}}; --bg: #0b0f14; --card: #131a22; --ink: #f2f5f8; --muted: #9aa7b4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; font-family: "Inter", "Noto Sans", "DejaVu Sans", Arial, sans-serif; color: var(--ink); }
+  .slide { width: 1080px; height: 1350px; background: var(--bg); position: relative; padding: 96px 88px;
+           display: flex; flex-direction: column; overflow: hidden; }
+  .slide::before { content: ""; position: absolute; inset: 0;
+           background: radial-gradient(900px 700px at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+  .slide > * { position: relative; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 30px; color: var(--muted); }
+  .brand { font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+  .brand b { color: var(--accent); }
+  .pill { border: 2px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 8px 22px; font-weight: 700; }
+  .repo { font-family: "DejaVu Sans Mono", monospace; font-size: 34px; color: var(--muted); margin-top: 72px; word-break: break-all; }
+  h1 { font-size: 78px; line-height: 1.08; letter-spacing: -2px; margin-top: 28px; font-weight: 800; }
+  .metric { margin-top: auto; display: flex; align-items: baseline; gap: 22px; }
+  .metric .n { font-size: 150px; font-weight: 900; color: var(--accent); letter-spacing: -4px; line-height: 1; }
+  .metric .l { font-size: 38px; color: var(--muted); line-height: 1.2; }
+  .facts { display: flex; gap: 18px; margin-top: 40px; flex-wrap: wrap; }
+  .fact { background: var(--card); border-radius: 18px; padding: 16px 24px; font-size: 28px; color: var(--muted); }
+  .fact b { color: var(--ink); }
+  .seal { margin-top: 36px; font-size: 28px; color: var(--muted); }
+  .seal b { color: var(--accent); }
+  h2 { font-size: 44px; color: var(--accent); text-transform: uppercase; letter-spacing: 3px; margin-top: 80px; }
+  .big { font-size: 66px; line-height: 1.2; margin-top: 56px; font-weight: 600; }
+  ol { list-style: none; margin-top: 48px; counter-reset: n; }
+  ol li { counter-increment: n; font-size: 48px; line-height: 1.25; margin-bottom: 44px; padding-left: 96px; position: relative; font-weight: 600; }
+  ol li::before { content: counter(n); position: absolute; left: 0; top: -6px; width: 68px; height: 68px; border-radius: 50%;
+                  background: var(--accent); color: var(--bg); font-weight: 900; display: grid; place-items: center; font-size: 40px; }
+  .box { background: var(--card); border-radius: 28px; padding: 48px; margin-top: 56px; font-size: 48px; line-height: 1.3; }
+  .box.warn { border-left: 10px solid #f0b429; }
+  .url { font-family: "DejaVu Sans Mono", monospace; font-size: 34px; color: var(--accent); margin-top: 40px; word-break: break-all; }
+  .cta { margin-top: auto; font-size: 40px; font-weight: 800; }
+  .foot { position: absolute; bottom: 52px; left: 88px; right: 88px; display: flex; justify-content: space-between; font-size: 26px; color: var(--muted); }
+</style></head><body>
+
+<section class="slide" id="s1">
+  <div class="top"><span class="brand">Git<b>EnAlza</b></span><span class="pill">{{seccion_label}}</span></div>
+  <div class="repo">{{full_name}}</div>
+  <h1>{{gancho}}</h1>
+  <div class="metric"><span class="n">+{{stars_24h}}</span><span class="l">estrellas<br>{{growth_label}}</span></div>
+  <div class="facts">
+    <span class="fact"><b>{{stars}}</b> estrellas</span>
+    <span class="fact"><b>{{age}}</b> de vida</span>
+    <span class="fact">licencia <b>{{license}}</b></span>
+  </div>
+  <div class="seal"><b>&#10003; Filtrado</b> contra estrellas compradas</div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="top"><span class="brand">Git<b>EnAlza</b></span><span>2/5</span></div>
+  <h2>Qué es</h2>
+  <div class="big">{{que_es}}</div>
+  <div class="foot"><span>{{full_name}}</span><span>desliza &rarr;</span></div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="top"><span class="brand">Git<b>EnAlza</b></span><span>3/5</span></div>
+  <h2>Para qué te sirve</h2>
+  <ol>{{usos_li}}</ol>
+  <div class="foot"><span>{{full_name}}</span><span>desliza &rarr;</span></div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="top"><span class="brand">Git<b>EnAlza</b></span><span>4/5</span></div>
+  <h2>Cómo probarlo</h2>
+  <div class="box">{{como_probarlo}}</div>
+  <div class="url">github.com/{{full_name}}</div>
+  <div class="foot"><span>{{full_name}}</span><span>desliza &rarr;</span></div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="top"><span class="brand">Git<b>EnAlza</b></span><span>5/5</span></div>
+  <h2>Ojo</h2>
+  <div class="box warn">{{ojo}}</div>
+  <div class="cta">Guárdalo y síguenos:<br>cada día, un repo que empieza a explotar.</div>
+  <div class="foot"><span>{{handle}}</span><span>enlace en la bio</span></div>
+</section>
+</body></html>

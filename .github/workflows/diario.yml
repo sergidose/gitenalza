@@ -1,0 +1,35 @@
+# Cada mañana: foto de estrellas, filtro, textos con Claude, imágenes e issue con 3 borradores.
+name: Borradores diarios
+on:
+  schedule:
+    - cron: "30 5 * * *"   # 06:30 en Madrid en invierno (07:30 en verano)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+concurrency: canal
+jobs:
+  borradores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - name: Generar borradores
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m pipeline.daily
+      - name: Guardar foto y borradores
+        run: |
+          git config user.name "gitenalza-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data drafts
+          git commit -m "Borradores $(date -u +%F)" || echo "sin cambios"
+          git push
+      - name: Abrir issue para elegir
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m pipeline.notify

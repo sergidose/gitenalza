@@ -1,0 +1,54 @@
+# Cuando comentas "/publicar N" (o "/publicar N ya") en la issue del día.
+name: Aprobar borrador
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+concurrency: canal
+jobs:
+  aprobar:
+    # Solo el dueño del repo puede aprobar, y solo en issues de borradores.
+    if: >-
+      github.event.comment.user.login == github.repository_owner &&
+      startsWith(github.event.issue.title, 'Borradores ') &&
+      startsWith(github.event.comment.body, '/publicar')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Programar o publicar
+        id: run
+        env:
+          COMMENT: ${{ github.event.comment.body }}
+          TITLE: ${{ github.event.issue.title }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          DAY="${TITLE#Borradores }"
+          N=$(echo "$COMMENT" | sed -nE 's#^/publicar ([0-9]+).*#\1#p')
+          [ -n "$N" ] || { echo "Comando no válido"; exit 1; }
+          if echo "$COMMENT" | grep -qE '^/publicar [0-9]+ ya'; then
+            python -m pipeline.publish ya "$DAY" "$N" | tee resultado.txt
+          else
+            python -m pipeline.publish cola "$DAY" "$N"
+            echo "Programado para la publicación de esta tarde." > resultado.txt
+          fi
+      - name: Guardar estado
+        run: |
+          git config user.name "gitenalza-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data && git commit -m "Aprobado: ${{ github.event.issue.title }}" || true
+          git push
+      - name: Responder en la issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh issue comment ${{ github.event.issue.number }} --body-file resultado.txt
