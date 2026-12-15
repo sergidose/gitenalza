@@ -1,20 +1,23 @@
 [
   "ACE-Music/ACE-Music-V1-Flash",
   "Aditya1404Sal/wasmdroid",
-  "DominikScholz/walzer",
-  "HKUDS/Game-Anything",
-  "LewisOrton/tailremote",
-  "Rover1218/PixelPerch",
   "anomalyco/tear",
+  "DominikScholz/walzer",
   "facebookresearch/universal-brain",
   "gary23w/f-ck_data_brokers",
   "githubnext/projections",
+  "HKUDS/Game-Anything",
   "juansebsol/re-pixel",
+  "LewisOrton/tailremote",
+  "Lunarion31/Sweep",
   "maobao-ai/banana3-25d-parallax",
   "midudev/midulive",
   "mrnote-ai/MRNote",
   "nimbra-mail/desktop",
+  "NVlabs/nanolize",
   "petergpt/cpp-3d-styles",
   "rokartur/rscode",
-  "seeARMS/keystone"
+  "Rover1218/PixelPerch",
+  "seeARMS/keystone",
+  "vovanphuc/HarmoChrono"
 ]
