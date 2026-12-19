@@ -4,11 +4,13 @@
   "anomalyco/tear",
   "azakhary/humanoit",
   "DominikScholz/walzer",
+  "facebookincubator/origami-oss",
   "facebookresearch/universal-brain",
   "gary23w/f-ck_data_brokers",
   "githubnext/projections",
   "HKUDS/Game-Anything",
   "JJordan0C/owlr-ai",
+  "jonathanmuller/NoModem",
   "juansebsol/re-pixel",
   "LewisOrton/tailremote",
   "lovisdotio/cloud-lab",
@@ -28,5 +30,6 @@
   "Setups-Works/getfoss",
   "TiElixir/blender-anything",
   "vovanphuc/HarmoChrono",
+  "wesbos/freshbos",
   "zheznanohana/nekodrop"
 ]
