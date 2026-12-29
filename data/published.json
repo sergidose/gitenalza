@@ -15,6 +15,7 @@
   "daedlock/hyperbox",
   "DominikScholz/walzer",
   "doorlessai/explainer-video",
+  "EddizEge/nobody",
   "everettjf/PocketNT",
   "facebookincubator/origami-oss",
   "facebookresearch/DeFormer",
@@ -56,7 +57,9 @@
   "TargetZero1/paperbat",
   "TiElixir/blender-anything",
   "vovanphuc/HarmoChrono",
+  "voyager-so/physika",
   "wesbos/freshbos",
   "yetone/alma",
-  "zheznanohana/nekodrop"
+  "zheznanohana/nekodrop",
+  "zhinea/tinydroid"
 ]
