@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Herramientas de vídeo del canal",
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.82"
+  }
+}

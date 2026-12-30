@@ -1,0 +1,13 @@
+[
+ {
+  "full_name": "anomalyco/darkline",
+  "seccion": "todos",
+  "gancho": "Edita tus PDF gratis, sin cuenta y sin subirlos a ningún sitio",
+  "que_es": "Darkline es un lector y editor de PDF de código abierto, para Mac, Windows, Linux y el navegador.",
+  "usos": ["Corregir el texto original de un PDF", "Rellenar formularios y firmar", "Sacar el texto de un documento escaneado"],
+  "como_probarlo": "No hace falta instalar nada: ábrelo en el navegador y arrastra tu PDF.",
+  "ojo": "Es un proyecto muy nuevo. Guarda una copia del original antes de editar.",
+  "pie": "Un editor de PDF gratis que funciona en tu propio ordenador.\nCorrige texto, firma y rellena formularios.\n\nGuárdalo para cuando te llegue el próximo PDF.",
+  "tags": ["pdf", "productividad"]
+ }
+]

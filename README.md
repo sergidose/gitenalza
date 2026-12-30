@@ -60,6 +60,21 @@ Si falta un secreto, esa red simplemente se salta.
 
 Solo tus comentarios cuentan; los de otras personas se ignoran.
 
+## Vídeos con voz
+
+`python -m pipeline.manual posts.json SALIDA --video` hace, además del carrusel, un `video.mp4` vertical de unos 35 segundos: voz en español, capturas reales del repo y la curva de estrellas de tus fotos diarias. Sin música.
+
+```
+pip install -r requirements.txt -r requirements-video.txt && npm ci
+python -m playwright install --with-deps chromium     # y ffmpeg
+```
+
+- La voz es [Piper](https://github.com/OHF-Voice/piper1-gpl) (davefx, entrenada con datos CC0) y se genera en tu máquina. Si una palabra suena mal, añádela a `PRONUNCIA` en `pipeline/voz.py`.
+- El vídeo lo monta [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0). El diseño está en `templates/video.html`.
+- Las capturas se hacen solas. Para enseñar la app en marcha, añade `"capturas": [...]` a cada post. `ejemplo/posts.json` tiene el formato.
+- Todo es gratis y sin claves. Un vídeo tarda unos 2 minutos en hacerse.
+- Se sube a mano: la publicación automática sigue siendo solo del carrusel.
+
 ## Ajustes
 
 Todo está en `pipeline/config.py`: edad máxima de los repos, umbrales del filtro, temas excluidos, número de borradores y modelo de Claude. Los textos y el estilo están en `pipeline/write.py`, y el diseño de las imágenes en `templates/carrusel.html`.
