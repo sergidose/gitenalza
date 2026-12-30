@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="assets/gsap.min.js"></script>
+<style>
+  :root { --accent: {{accent}}; --bg: #0b0f14; --ink: #f2f5f8; --muted: #9aa7b4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; color: var(--ink); overflow: hidden; }
+  .fondo { position: absolute; inset: 0; background:
+    radial-gradient(1000px 800px at 100% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%), var(--bg); }
+  /* Instagram, TikTok y YouTube tapan los bordes: todo el texto va entre x 90-890 e y 200-1250. */
+  .marca { position: absolute; top: 196px; left: 96px; font-size: 40px; font-weight: 900; letter-spacing: -1px; z-index: 5; }
+  .marca b { color: var(--accent); }
+  .escena { position: absolute; inset: 0; }
+  .texto { position: absolute; left: 96px; top: 290px; width: 790px; z-index: 3; }
+  .rotulo { font-size: 34px; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+  h1 { font-size: 84px; line-height: 1.06; letter-spacing: -2.5px; font-weight: 900; margin-top: 18px; text-wrap: balance; }
+  h1.largo { font-size: 66px; letter-spacing: -2px; }
+  .gancho h1.largo { font-size: 82px; }
+  .metrica { display: flex; align-items: center; gap: 26px; margin-top: 56px; }
+  .metrica b { font-size: 150px; font-weight: 900; letter-spacing: -6px; line-height: 1; color: var(--accent); }
+  .metrica span { font-size: 38px; line-height: 1.2; color: var(--muted); }
+  .curva { display: block; width: 732px; height: 170px; margin-top: 36px; overflow: visible; }
+  .curva path { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round;
+                stroke-dasharray: 100 120; }
+  .pie-curva { font-size: 32px; color: var(--muted); margin-top: 18px; }
+  .ventana { position: absolute; left: 60px; top: 730px; width: 960px; height: 1100px; border-radius: 34px; overflow: hidden;
+             background: #fff; box-shadow: 0 40px 120px rgba(0,0,0,.6); outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); }
+  /* La imagen mide 90 px más que la ventana: es lo que se desplaza. */
+  .ventana img { width: 100%; height: 1190px; object-fit: cover; object-position: 50% 0; display: block; transform-origin: 50% 0; }
+  .url { font-family: "JetBrains Mono", monospace; font-size: 38px; color: var(--accent); margin-top: 44px; overflow-wrap: anywhere; }
+  .cierre h1 { font-size: 130px; }
+  .cierre .texto { top: 420px; }
+  /* Donde no hay título, el texto sigue a la voz y ocupa su sitio. No tapa la captura. */
+  .sub { position: absolute; left: 96px; width: 790px; top: 352px; z-index: 4; font-size: 80px; line-height: 1.08;
+         letter-spacing: -2px; font-weight: 900; text-wrap: balance; }
+  #barra { position: absolute; left: 0; top: 0; width: 1080px; height: 10px; background: var(--accent); transform-origin: 0 0; z-index: 6; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{total}}" data-width="1080" data-height="1920">
+  <div class="fondo"></div>
+  <div class="marca">Git<b>EnAlza</b></div>
+  <div id="barra"></div>
+{{escenas}}
+{{subtitulos}}
+{{audios}}
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+{{pasos}}
+  window.__timelines["main"] = tl;
+</script>
+</body></html>
